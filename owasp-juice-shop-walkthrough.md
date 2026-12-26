@@ -7,19 +7,13 @@
 Запуск локального контейнера через Docker:
 
 ```bash
-docker run --rm -p 3000:3000 bkimminich/juice-shop
+docker run --rm --name juiceshop -p 3000:3000 bkimminich/juice-shop
 ```
 
-Перевірка доступності сервера, мовного файлу та основного бандлу:
+Перевірка доступності сервера та відкриття інтерфейсу за адресою `http://localhost:3000/#/`:
 
-```bash
-curl -I http://localhost:3000/
-curl -s http://localhost:3000/assets/i18n/en.json | head -c 200
-curl -I http://localhost:3000/main.js
-```
-
-* Запуск контейнера: `![docker_run](screenshots/JuiceShop_docker_run.png)`
-* Перевірка API / ресурсів: `![curl_check](screenshots/JuiceShop_curl_check.png)`
+* Запуск контейнера: `![docker_run](imag1.png)`
+* Стартова сторінка додатку: `![start_page](imag2.png)`
 
 > **Примітка щодо середовища:** під час першого відкриття у Firefox спостерігалося неповне відображення ключів локалізації (`TITLE_ALL_PRODUCTS`), тоді як сервер і API відповідали коректно (`200 OK`). Подальше проходження виконано у чистому/альтернативному вікні браузера на `http://localhost:3000`.
 
@@ -28,8 +22,8 @@ curl -I http://localhost:3000/main.js
 1. У DevTools (`Debugger` / `Sources`) у файлі `main.js` виконано пошук за ключовим словом `score-board`.
 2. Перехід за адресою `http://localhost:3000/#/score-board` відкрив список завдань та зарахував челендж **Score Board**.
 
-* Пошук у `main.js`: `![scoreboard_search](screenshots/JuiceShop_scoreboard_search.png)`
-* Відкритий Score Board: `![scoreboard](screenshots/JuiceShop_scoreboard.png)`
+* Пошук у `main.js`: `![scoreboard_search](imag3.png)`
+* Відкритий Score Board: `![scoreboard](imag4.png)`
 
 ## 3. Рівень 1: Базові вразливості
 
@@ -45,7 +39,7 @@ curl -I http://localhost:3000/main.js
 
 * **Результат:** з'явилося модальне вікно `alert('xss')`, челендж **DOM XSS** зараховано.
 
-* Результат атаки: `![dom_xss](screenshots/JuiceShop_DOMXSS.png)`
+* Результат атаки: `![dom_xss](imag5.png)`
 
 ### Витік конфіденційних даних (`/ftp`)
 
@@ -53,7 +47,9 @@ curl -I http://localhost:3000/main.js
 
 * **Дії:** відкрито `http://localhost:3000/ftp` та завантажено файл `acquisitions.md` (челендж **Confidential Document**).
 
-* Лістинг `/ftp`: `![ftp_list](screenshots/JuiceShop_ftp_01.png)`
+* Лістинг `/ftp`: `![ftp_list](imag6.png)`
+
+* Завантаження `acquisitions.md`: `![ftp_download](imag7.png)`
 
 ## 4. Рівень 2: Злам акаунтів (Authentication)
 
@@ -65,13 +61,13 @@ curl -I http://localhost:3000/main.js
 
 * **Результат:** умова `1=1` та коментування залишку запиту (`--`) дозволили пройти автентифікацію під адміністратором, челендж **Login Admin** зараховано.
 
-* Форма входу: `![admin_sqli_form](screenshots/JuiceShop_AdminLoginSQLi_form.png)`
+* Форма входу з payload: `![admin_sqli_form](imag8.png)`
 
-* Вхід та зарахування: `![admin_sqli](screenshots/JuiceShop_AdminLoginSQLi.png)`
+* Успішний вхід та зарахування: `![admin_sqli](imag9.png)`
 
 ## 5. Підсумок
 
-* Загальний стан виконаних завдань на Score Board: `![scoreboard_solved](screenshots/JuiceShop_scoreboard_solved.png)`
+* Загальний стан виконаних завдань на Score Board: `![scoreboard_solved](imag10.png)`
 
 ## 6. Короткі рекомендації щодо захисту
 
